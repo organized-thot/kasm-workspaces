@@ -2,21 +2,21 @@
 services:
   kasm:
     image: lscr.io/linuxserver/kasm:latest
-    container_name: kasm
+    container_name: kasm_server
     privileged: true
     security_opt:
       - apparmor:runc #optional
     environment:
       - KASM_PORT=443
       - KASM_SETUP=false
-      - DOCKER_HUB_USERNAME=USER #optional
-      - DOCKER_HUB_PASSWORD=PASS #optional
-      - DOCKER_MTU=1500 #optional
+      # - DOCKER_HUB_USERNAME=USER #optional
+      # - DOCKER_HUB_PASSWORD=PASS #optional
+      # - DOCKER_MTU=1500 #optional
     volumes:
-      - /path/to/kasm/data:/opt
-      - /path/to/kasm/profiles:/profiles #optional
-      - /dev/input:/dev/input #optional
-      - /run/udev/data:/run/udev/data #optional
+      - ./data:/opt
+      - ./profiles:/profiles #optional
+      # - /dev/input:/dev/input #optional
+      # - /run/udev/data:/run/udev/data #optional
     ports:
       - 127.0.0.1:3000:3000
       - 443:443
