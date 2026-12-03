@@ -13,8 +13,8 @@ services:
       # - DOCKER_HUB_PASSWORD=PASS #optional
       # - DOCKER_MTU=1500 #optional
     volumes:
-      - ./data:/opt
-      - ./profiles:/profiles #optional
+      - kasm_data:/opt # Keep DinD storage on a Linux filesystem, not a Windows bind mount.
+      - kasm_profiles:/profiles #optional
       # - /dev/input:/dev/input #optional
       # - /run/udev/data:/run/udev/data #optional
     ports:
@@ -22,3 +22,9 @@ services:
       - 443:443
     stop_grace_period: "90s" #optional
     restart: unless-stopped
+
+volumes:
+  kasm_data:
+    name: kasm_data
+  kasm_profiles:
+    name: kasm_profiles
